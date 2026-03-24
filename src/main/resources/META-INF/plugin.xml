@@ -1,0 +1,105 @@
+<idea-plugin>
+    <!-- Unique ID (DO NOT CHANGE once published) -->
+    <id>com.promptmate.intellij</id>
+
+    <!-- Plugin Name -->
+    <name>PromptMate</name>
+
+    <!-- Version -->
+    <version>1.0.0</version>
+
+    <!-- Vendor Information -->
+    <vendor email="rajeevsingh089345@example.com">
+        Rising Mind Systems
+    </vendor>
+
+    <!-- Description -->
+    <description><![CDATA[
+        <h2>🚀 PromptMate — AI Code Companion</h2>
+        <p>
+        PromptMate brings <b>AI-powered coding assistance</b> directly into IntelliJ.
+        Chat with AI using <b>context-aware prompts</b> from your editor.
+        </p>
+
+        <h3>✨ Features</h3>
+        <ul>
+            <li>💬 Chat with AI inside IntelliJ</li>
+            <li>📄 Use selected code, file, or entire project as context</li>
+            <li>⚡ Fast and seamless developer workflow</li>
+            <li>🧠 Smart prompt handling for better responses</li>
+        </ul>
+
+        <h3>⚙️ Getting Started</h3>
+        <ol>
+            <li>Install the plugin</li>
+            <li>Go to <b>Tools → PromptMate</b></li>
+            <li>Configure your API key</li>
+            <li>Start coding smarter 🚀</li>
+        </ol>
+    ]]></description>
+
+    <!-- Change Notes -->
+    <change-notes><![CDATA[
+        <h3>1.0.0</h3>
+        <ul>
+            <li>Initial release of PromptMate</li>
+            <li>AI chat integration</li>
+            <li>Editor context support (selection/file/project)</li>
+        </ul>
+    ]]></change-notes>
+
+    <!-- Compatibility -->
+    <depends>com.intellij.modules.platform</depends>
+
+    <!-- IDE Version Compatibility -->
+    <idea-version since-build="232" until-build="251.*"/>
+
+    <extensions defaultExtensionNs="com.intellij">
+
+        <!-- Application Services -->
+        <applicationService serviceImplementation="org.promptmate.promptmate.settings.AISettings"/>
+        <applicationService serviceImplementation="org.promptmate.promptmate.service.AIService"/>
+
+        <!-- Settings Page -->
+        <applicationConfigurable
+                parentId="tools"
+                instance="org.promptmate.promptmate.settings.AISettingsConfigurable"
+                id="com.promptmate.settings"
+                displayName="PromptMate"/>
+
+        <!-- Tool Window -->
+        <toolWindow
+                id="PromptMate"
+                anchor="right"
+                factoryClass="org.promptmate.promptmate.toolwindow.AIToolWindowFactory"
+                icon="/META-INF/pluginIcon.svg"
+                secondary="false"/>
+
+        <!-- Startup Activity -->
+        <postStartupActivity implementation="org.promptmate.promptmate.startup.AIStartupActivity"/>
+
+        <!-- Notifications -->
+        <notificationGroup
+                id="PromptMate.Notifications"
+                displayType="BALLOON"
+                isLogByDefault="false"/>
+    </extensions>
+
+    <actions>
+        <!-- Editor Right Click -->
+        <action id="com.promptmate.actions.sendToAI"
+                class="org.promptmate.promptmate.actions.SendToAIAction"
+                text="Ask PromptMate"
+                description="Send selected code to AI">
+            <add-to-group group-id="EditorPopupMenu" anchor="last"/>
+        </action>
+
+        <!-- Tools Menu Entry -->
+        <action id="com.promptmate.actions.openToolWindow"
+                class="org.promptmate.promptmate.actions.OpenToolWindowAction"
+                text="Open PromptMate"
+                description="Open PromptMate AI Assistant">
+            <add-to-group group-id="ToolsMenu" anchor="last"/>
+        </action>
+    </actions>
+</idea-plugin>
